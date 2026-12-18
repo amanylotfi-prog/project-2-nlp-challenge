@@ -50,14 +50,14 @@ The workflow was:
 
 Six ways of representing a headline were compared using the same Logistic Regression classifier (`C = 1.0`, `liblinear`, seed 42). Keeping the classifier fixed meant the comparison focused on the representation method.
 
-| Method | Settings | Best Dev accuracy |
+| Method | Settings | Dev accuracy |
 | --- | --- | ---: |
 | Bag of Words + stemming | n-grams 1–2, `min_df=2`, max 60,000 features | 96.26% |
 | TF-IDF + stemming | n-grams 1–2, `min_df=2`, max 60,000 features, sublinear TF | 95.64% |
 | Word2Vec Skip-gram | vector size 100, window 5, 10 epochs | 95.39% |
 | Frozen MiniLM | 384 dimensions, maximum 64 tokens | 92.89% |
 | GloVe | 100 dimensions, mean pooling + L2 normalisation | 91.30% |
-| Word2Vec CBOW + stemming | vector size 20, window 2, 5 epochs | 88.58% |
+| Word2Vec CBOW + stemming | vector size 100, window 5, `min_count=2`, 10 epochs (matched to Skip-gram) | 93.32% |
 
 For frozen MiniLM, MiniLM itself stayed frozen and only the Logistic Regression classifier was trained. Fine-tuned MiniLM was not part of the Logistic Regression comparison path: MiniLM and its own classification head were trained together.
 
