@@ -55,7 +55,7 @@ Six ways of representing a headline were compared using the same Logistic Regres
 | Bag of Words + stemming | n-grams 1–2, `min_df=2`, max 60,000 features | 96.26% |
 | TF-IDF + stemming | n-grams 1–2, `min_df=2`, max 60,000 features, sublinear TF | 95.64% |
 | Word2Vec Skip-gram | vector size 100, window 5, `min_count=2`, 10 epochs | 95.39% |
-| Word2Vec CBOW + stemming | vector size 100, window 5, `min_count=2`, 10 epochs | 93.32% |
+| Word2Vec CBOW + lemmatization | vector size 100, window 5, `min_count=2`, 10 epochs | 93.39% |
 | Frozen MiniLM | 384 dimensions, maximum 64 tokens | 92.89% |
 | GloVe | 100 dimensions, mean pooling + L2 normalisation | 91.30% |
 
